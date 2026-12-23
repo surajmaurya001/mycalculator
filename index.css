@@ -6,14 +6,11 @@
 .main h1{
   margin:auto;
   text-align:center;
-  font-family:'Poppins', sans-serif;
-  font-weight:700;
-  letter-spacing:0.5px;
 }
 body{
   background-color:#dbeafe;
 }
-.age,.emi,.gst,.bmi,.per{
+.age,.emi,.gst,.bmi,.per,.simple{
   width:250px;
   height:40px;
   margin:auto;
@@ -21,7 +18,7 @@ body{
   border-radius:10px;
   margin-bottom:20px;
 }
-.age a,.emi a,.gst a,.bmi a,.per a{
+.age a,.emi a,.gst a,.bmi a,.per a,.simple a{
   text-decoration:none;
   color:white;
   font-weight:bold;
@@ -45,9 +42,7 @@ body{
 }
 .per{
   background:gray;
-  font-family:'Poppins',sans-serif;
-  font-size:18px;
-  white-space:nowrap;
-  align-items:center;
-  justify-content:center;
+}
+.simple{
+  background:brown;
 }
