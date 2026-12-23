@@ -42,6 +42,8 @@ body{
 }
 .per{
   background:gray;
+}
+.per a{
   font-family:'Poppins', sans-serif;
   font-size:18px;
   white-space:nowrap;
