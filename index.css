@@ -1,7 +1,9 @@
 .main{
   width:100%;
   height:100%;
-  
+}
+body, h1, .main a{
+  font-family:'Poppin', sans-serif !important;
 }
 .main h1{
   margin:auto;
