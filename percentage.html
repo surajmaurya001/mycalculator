@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percentage Calculator - My Calculator</title>
+    <style>
+        body {
+            background-color: #dbeafe;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .back-btn {
+            align-self: flex-start;
+            text-decoration: none;
+            background-color: #1e293b;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h2 {
+            margin-top: 0;
+            color: #1e293b;
+        }
+        h3 {
+            margin: 0 0 10px;
+            color: #334155;
+            font-size: 16px;
+        }
+        label {
+            display: block;
+            text-align: left;
+            margin: 12px 0 5px;
+            font-weight: bold;
+            color: #334155;
+            font-size: 14px;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background-color: #475569;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #334155;
+        }
+        .result {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-btn">← Back to Home</a>
+
+    <!-- Marks to Percentage -->
+    <div class="card">
+        <h2>📊 Percentage Calculator</h2>
+        <h3>1. Marks to Percentage</h3>
+
+        <label for="obtained">Obtained Marks (Part):</label>
+        <input type="number" id="obtained" placeholder="e.g. 420" step="any">
+
+        <label for="total">Total Marks:</label>
+        <input type="number" id="total" placeholder="e.g. 500" step="any">
+
+        <button onclick="calcMarksPercent()">Calculate %</button>
+        <div id="result1" class="result"></div>
+    </div>
+
+    <!-- X% of Y -->
+    <div class="card">
+        <h3>2. Find X% of Y (Discount/Value)</h3>
+
+        <label for="percent">Percentage (%):</label>
+        <input type="number" id="percent" placeholder="e.g. 15" step="any">
+
+        <label for="amount">Total Value / Price:</label>
+        <input type="number" id="amount" placeholder="e.g. 2000" step="any">
+
+        <button onclick="calcValueOfPercent()">Calculate Value</button>
+        <div id="result2" class="result"></div>
+    </div>
+
+    <script>
+        function calcMarksPercent() {
+            const obtained = parseFloat(document.getElementById('obtained').value);
+            const total = parseFloat(document.getElementById('total').value);
+            const resultDiv = document.getElementById('result1');
+
+            if (isNaN(obtained) || isNaN(total) || total <= 0) {
+                resultDiv.innerHTML = "Please enter valid numbers!";
+                resultDiv.style.color = "#dc2626";
+                return;
+            }
+
+            const percentage = ((obtained / total) * 100).toFixed(2);
+            resultDiv.style.color = "#0f172a";
+            resultDiv.innerHTML = `Result: ${percentage}%`;
+        }
+
+        function calcValueOfPercent() {
+            const percent = parseFloat(document.getElementById('percent').value);
+            const amount = parseFloat(document.getElementById('amount').value);
+            const resultDiv = document.getElementById('result2');
+
+            if (isNaN(percent) || isNaN(amount)) {
+                resultDiv.innerHTML = "Please enter valid numbers!";
+                resultDiv.style.color = "#dc2626";
+                return;
+            }
+
+            const value = ((percent / 100) * amount).toFixed(2);
+            resultDiv.style.color = "#0f172a";
+            resultDiv.innerHTML = `${percent}% of ${amount} = ${value}`;
+        }
+    </script>
+
+</body>
+</html>

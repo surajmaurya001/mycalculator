@@ -1,0 +1,48 @@
+.main{
+  width:100%;
+  height:100%;
+  
+}
+.main h1{
+  margin:auto;
+  text-align:center;
+  font-family:'Poppins', sans-serif;
+  font-weight:700;
+  letter-spacing:0.5px;
+}
+body{
+  background-color:#dbeafe;
+}
+.age,.emi,.gst,.bmi,.per{
+  width:250px;
+  height:40px;
+  margin:auto;
+  padding:10px;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+.age a,.emi a,.gst a,.bmi a,.per a{
+  text-decoration:none;
+  color:white;
+  font-weight:bold;
+  font-size:25px;
+  align-items:center;
+  justify-content:center;
+  display:flex;
+}
+.age{
+  background:red;
+  margin-top:50px;
+}
+.emi{
+  background:green;
+}
+.gst{
+  background:black;
+}
+.bmi{
+  background:blue;
+}
+.per{
+  background:gray;
+}

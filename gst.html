@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GST Calculator - My Calculator</title>
+    <style>
+        body {
+            background-color: #dbeafe;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .back-btn {
+            align-self: flex-start;
+            text-decoration: none;
+            background-color: #1e293b;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+        }
+        h2 {
+            margin-top: 0;
+            color: #1e293b;
+        }
+        label {
+            display: block;
+            text-align: left;
+            margin: 15px 0 6px;
+            font-weight: bold;
+            color: #334155;
+            font-size: 14px;
+        }
+        input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+            background-color: white;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+        }
+        .add-btn {
+            background-color: #0f172a;
+        }
+        .remove-btn {
+            background-color: #475569;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #0f172a;
+            text-align: left;
+            line-height: 1.8;
+            background-color: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+        #error {
+            margin-top: 15px;
+            color: #dc2626;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-btn">← Back to Home</a>
+
+    <div class="card">
+        <h2>🧾 GST Calculator</h2>
+
+        <label for="amount">Amount (₹):</label>
+        <input type="number" id="amount" placeholder="e.g. 1000" step="any">
+
+        <label for="gstRate">GST Rate (%):</label>
+        <select id="gstRate">
+            <option value="5">5%</option>
+            <option value="12">12%</option>
+            <option value="18" selected>18%</option>
+            <option value="28">28%</option>
+        </select>
+
+        <div class="btn-group">
+            <button type="button" class="add-btn" onclick="calcGST('add')">+ Add GST</button>
+            <button type="button" class="remove-btn" onclick="calcGST('remove')">- Remove GST</button>
+        </div>
+
+        <div id="error"></div>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calcGST(type) {
+            var amount = parseFloat(document.getElementById('amount').value);
+            var rate = parseFloat(document.getElementById('gstRate').value);
+            var resultDiv = document.getElementById('result');
+            var errorDiv = document.getElementById('error');
+
+            if (isNaN(amount) || amount <= 0) {
+                errorDiv.innerHTML = "Please enter a valid amount!";
+                resultDiv.style.display = "none";
+                return;
+            }
+
+            errorDiv.innerHTML = "";
+            var netAmount, gstAmount, totalAmount;
+
+            if (type === 'add') {
+                netAmount = amount;
+                gstAmount = (amount * rate) / 100;
+                totalAmount = amount + gstAmount;
+            } else {
+                totalAmount = amount;
+                netAmount = (amount * 100) / (100 + rate);
+                gstAmount = totalAmount - netAmount;
+            }
+
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML =
+                "<strong>Net Amount:</strong> ₹" + netAmount.toFixed(2) + "<br>" +
+                "<strong>GST (" + rate + "%):</strong> ₹" + gstAmount.toFixed(2) + "<br>" +
+                "<strong>Total Amount:</strong> ₹" + totalAmount.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
